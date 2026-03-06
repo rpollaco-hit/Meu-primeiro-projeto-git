@@ -1,0 +1,222 @@
+    /* =========================
+   Base
+   ========================= */
+* { box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+   }
+
+
+/* =========================
+   Fundo roxo (igual ao mock)
+   ========================= */
+.page{
+  min-height: 100vh;
+  background: #7C3AED; /* roxo */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* Ícone grande no topo (decorativo simples) */
+.hero-icon{
+  position: absolute;
+  top: 0px;
+  width: 0px;
+  height: 0px;
+  opacity: 0.18;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.45);
+  filter: blur(0.2px);
+}
+
+/* =========================
+   App central
+   ========================= */
+.app{
+  height: 100%;
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.logo{
+  width: 300px;
+  height: 300px;
+}
+
+/* Card branco */
+.card{
+  width: 100%;
+  background: #F4F4F4;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.20);
+}
+
+/* Labels */
+.field{
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.field-label{
+  font-size: 16px;
+  color: #000000;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Inputs */
+select, .input-amount{
+  height: 40px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #D1D5DB;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  outline: none;
+  font-size: 16px;
+  text-align: center;
+}
+select:focus, .input-amount:focus{
+  border-color: #7C3AED;
+}
+
+/* Botão roxo */
+.swap-button{
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: #5B21B6;
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 16px;
+  cursor: pointer;
+}
+.swap-button:hover{ opacity: 0.96; }
+
+/* Linha de info de taxa */
+.rate-info{
+  margin: 10px 0 0;
+  min-height: 16px;
+  font-size: 13px;
+  color: #000000;
+  text-align: center;
+}
+
+/* =========================
+   Card de resultado (igual ao mock)
+   ========================= */
+.result-card{
+  height: 350px;
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid #7C3AED;
+  background: #FFFFFF;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.result-block{
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+}
+
+/* Badge símbolo+codigo (substitui bandeira, estilo compacto) */
+.badge{
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #e2e1e1;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  gap: 4px;
+}
+.flag {
+  width: 34px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.badge-symbol{
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1;
+  color: #000000;
+}
+.badge-code{
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #388ffa;
+  line-height: 1px;
+}
+
+/* Nome/valor */
+.result-name{
+  margin: 0;
+  font-size: 11px;
+  color: #0c0c0c;
+  font-weight: 800;
+  font-size: 16px;
+}
+.result-value{
+  margin: 0;
+  font-size: 18px;
+  color: #0F172A;
+  font-weight: 900;
+}
+
+/* seta vertical */
+.result-arrow{
+  width: 30px;
+  height: auto;
+  opacity: 0.9;
+}
+
+/* Mobile */
+@media (max-width: 420px){
+  .card{ padding: 14px; }
+}
+/* =========================
+   Footer (author branding)
+   ========================= */
+
+.app-footer{
+  margin-top: 14px;
+  text-align: center;
+  color: #FFFFFF;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.app-footer strong{
+  font-weight: 700;
+}
+
+.footer-links{
+  margin-top: 4px;
+}
+
+.footer-links a{
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover{
+  text-decoration: underline;
+}
