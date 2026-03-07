@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  background: #7c3aed;
+  display: grid;
+  place-items: center;
+  padding: 24px 24px 8px;
+}
+
+.app {
+  height: 100%;
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: min(300px, 72vw);
+  height: auto;
+}
+
+.card {
+  width: 100%;
+  background: #f4f4f4;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field-label {
+  font-size: 16px;
+  color: #000;
+  font-weight: 700;
+  text-align: center;
+}
+
+.label-with-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.help-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: none;
+  background: #5b21b6;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.help-icon:hover,
+.help-icon:focus-visible,
+.swap-button:hover,
+.swap-button:focus-visible,
+.copy-button:hover,
+.copy-button:focus-visible {
+  opacity: 0.96;
+  transform: translateY(-1px);
+}
+
+select,
+.input-amount {
+  height: 40px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  padding: 8px 10px;
+  background: #fff;
+  outline: none;
+  font-size: 16px;
+  text-align: center;
+}
+
+select:focus,
+.input-amount:focus {
+  border-color: #7c3aed;
+}
+
+.field-hint {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.swap-button {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: #5b21b6;
+  color: #fff;
+  font-weight: 900;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.rate-info {
+  margin: 10px 0 0;
+  min-height: 16px;
+  font-size: 13px;
+  color: #000;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.result-card {
+  min-height: 350px;
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid #7c3aed;
+  background: #fff;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.result-block {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.badge {
+  width: 54px;
+  min-height: 54px;
+  border-radius: 14px;
+  background: #e2e1e1;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  gap: 4px;
+}
+
+.flag {
+  width: 34px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.badge-code {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #388ffa;
+  line-height: 1;
+}
+
+.result-name {
+  font-size: 16px;
+  color: #0c0c0c;
+  font-weight: 800;
+}
+
+.result-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.result-value {
+  font-size: 18px;
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.copy-button {
+  min-width: 72px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f8fafc;
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.copy-feedback {
+  min-height: 18px;
+  font-size: 12px;
+  color: #5b21b6;
+  font-weight: 700;
+}
+
+.result-arrow {
+  width: 30px;
+  height: auto;
+  opacity: 0.9;
+}
+
+.app-footer {
+  margin-top: 14px;
+  text-align: center;
+  color: #fff;
+  font-size: 12px;
+  opacity: 0.9;
+  padding-bottom: 18px;
+}
+
+.app-footer strong {
+  font-weight: 700;
+}
+
+.footer-links {
+  margin-top: 4px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.tooltip {
+  position: fixed;
+  max-width: 260px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.96);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  z-index: 999;
+}
+
+.tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding-inline: 14px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .logo {
+    width: min(240px, 70vw);
+  }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./scripts.js" defer></script>
+
+  <title>DevClub - Convert Money</title>
+</head>
+
+<body>
+  <div class="page">
+    <div class="app">
+      <img class="logo" src="./assets/logo.gif" alt="Currency converter logo" />
+
+      <main class="card">
+        <label class="field">
+          <span class="field-label label-with-help">
+            <span data-i18n="convert_from">Convert from</span>
+            <button
+              type="button"
+              class="help-icon"
+              aria-label="Help about source currency"
+              data-tooltip-key="tooltip_from"
+            >?</button>
+          </span>
+          <select class="currency-select-from" aria-label="Source currency"></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label label-with-help">
+            <span data-i18n="convert_to">Convert to</span>
+            <button
+              type="button"
+              class="help-icon"
+              aria-label="Help about target currency"
+              data-tooltip-key="tooltip_to"
+            >?</button>
+          </span>
+          <select class="currency-select-to" aria-label="Target currency"></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label label-with-help">
+            <span data-i18n="amount">Amount</span>
+            <button
+              type="button"
+              class="help-icon"
+              aria-label="Help about amount field"
+              data-tooltip-key="tooltip_amount"
+            >?</button>
+          </span>
+          <input class="input-amount" type="text" inputmode="decimal" placeholder="100" />
+          <small class="field-hint" data-i18n="amount_hint">Type the amount to convert. Example: 100.50</small>
+        </label>
+
+        <button
+          type="button"
+          class="swap-button"
+          data-i18n="swap"
+          data-tooltip-key="tooltip_swap"
+          aria-label="Swap currencies"
+        >⇄ Swap</button>
+
+        <p class="rate-info" data-tooltip-key="tooltip_rate" aria-live="polite"></p>
+
+        <section class="result-card" aria-label="Conversion result">
+          <div class="result-block">
+            <div class="badge">
+              <img id="fromFlag" class="flag" alt="From flag" />
+              <div class="badge-code" id="fromCode">BRL</div>
+            </div>
+            <p class="result-name" id="fromName">—</p>
+            <p class="result-value" id="fromValue">—</p>
+          </div>
+
+          <img class="result-arrow" src="./assets/Vector.png" alt="direction" />
+
+          <div class="result-block">
+            <div class="badge">
+              <img id="toFlag" class="flag" alt="To Flag" />
+              <div class="badge-code" id="toCode">USD</div>
+            </div>
+            <p class="result-name" id="toName">—</p>
+            <div class="result-value-row">
+              <p class="result-value" id="toValue">—</p>
+              <button
+                type="button"
+                class="copy-button"
+                id="copyResultButton"
+                data-i18n="copy"
+                aria-label="Copy converted value"
+              >Copy</button>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>
+      Built by
+      <strong>Anderson Marcondes Santana</strong>
+    </p>
+
+    <div class="footer-links">
+      <a href="https://github.com/rpollaco-hit" target="_blank" rel="noreferrer">GitHub</a>
+      <span>•</span>
+      <a href="https://www.linkedin.com/in/andersonmarcondessantana/" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status" aria-hidden="true"></div>
+</body>
+</html>

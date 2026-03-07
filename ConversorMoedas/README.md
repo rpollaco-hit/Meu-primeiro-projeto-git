@@ -1,5 +1,4 @@
-
-# 🌍 Currency Converter – Production Architecture
+# 🌍 Currency Converter
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-yellow)
 ![API](https://img.shields.io/badge/API-OpenExchangeRates-green)
@@ -7,274 +6,291 @@
 ![Performance](https://img.shields.io/badge/performance-optimized-brightgreen)
 ![Offline](https://img.shields.io/badge/offline-cache-blue)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+![Demo Mode](https://img.shields.io/badge/demo-runs%20without%20API%20key-purple)
 
-A modern **Currency Converter** built with **HTML, CSS, and Vanilla JavaScript**, designed with performance, reliability, and production-level architecture principles.
+A modern **Currency Converter web application** built with **HTML, CSS, and Vanilla JavaScript**.
 
-This project demonstrates how to build a **real-world financial application** using external APIs, caching strategies, internationalization, and optimized client-side architecture.
+It converts currencies in real time using external APIs and applies **client-side caching, offline fallback, locale-aware formatting, and internationalized currency names**.
+
+When no `APP_ID` is configured, the app automatically runs in **Demo Mode** with simulated exchange rates so anyone can test the interface without extra setup.
+
+This project was designed as a lightweight, production-style front-end application focused on **performance, resilience, and usability**.
 
 ---
 
-# 🎬 Demo
+## 🌐 Live Demo
+
+Coming soon via **GitHub Pages**.
+
+> The project already works without an API key thanks to **Demo Mode**.
+
+---
+
+## 🎬 Demo
 
 ![Demo](assets/currency_converter_demo.gif)
 
 ---
 
-# 🧠 Architecture
+## 🖼️ Architecture Overview
 
 ![Architecture](assets/currency_converter_architecture.png)
 
-High-level system flow:
+High-level flow:
 
-User  
-↓  
-HTML Interface  
-↓  
-scripts.js  
-↓  
-• OpenExchangeRates API  
-• Brazil Central Bank PTAX API  
-• Local Cache (localStorage)  
-• Currency Flag Rendering (FlagCDN)  
-• Intl API (Localization)
+User → HTML UI → `scripts.js` → APIs / Cache / Localization / Flags
+
+Main integrations:
+- **OpenExchangeRates API** for global exchange rates
+- **Brazil Central Bank PTAX API** when BRL is involved
+- **LocalStorage cache** for resilience and lower API usage
+- **FlagCDN** for currency flags
+- **Intl API** for localization and currency names
 
 ---
 
-# ⭐ Why This Project Matters
+## ⭐ Why I Built This
 
-Many online currency converters depend heavily on multiple APIs, which often results in slow loading times and unnecessary network requests.
+Many currency converters rely heavily on live API requests and degrade quickly when network quality drops.
 
-This project demonstrates **engineering best practices**, including:
+I built this project to demonstrate how a front-end application can remain useful under real-world constraints by combining:
 
 - API request optimization
-- Client-side caching strategies
-- Internationalization support
-- Offline fallback mechanisms
-- Performance-first design
-
-The goal was to build a **lightweight financial tool with production-quality architecture using only Vanilla JavaScript.**
+- local caching strategies
+- offline fallback behavior
+- locale-aware UX
+- clean UI and practical accessibility improvements
 
 ---
 
-# 🚀 Features
+## 🚀 Features
 
-✔ Real-time currency conversion  
-✔ Automatic currency detection based on browser locale  
-✔ Offline conversion using cached exchange rates  
-✔ Instant currency flag rendering  
-✔ Currency names displayed in the user's language  
-✔ BRL conversions using official **PTAX selling rate**  
-✔ Smart fallback system (**API → Cache → Offline**)  
+- Real-time currency conversion
+- Automatic **Demo Mode** when no API key is configured
+- Automatic currency detection based on browser locale
+- Offline conversion using cached exchange rates
+- Instant currency flag rendering
+- Currency names displayed in the user's language
+- BRL conversion using official **PTAX selling rate**
+- Smart fallback system (**API → Cache → Offline**)
+- Copy converted result to clipboard
+- Input validation with inline status messages
 
 ---
 
-# ⚡ Performance Strategy
+## ⚡ Performance Strategy
 
 | Strategy | Purpose |
-|--------|--------|
-Local currency-country mapping | Instant flag rendering |
-Local JSON mapping | Remove slow API requests |
-Caching exchange rates | Reduce API calls |
-Smart fallback system | Ensure offline usability |
-Debounced input | Prevent excessive calculations |
+|---|---|
+| Local currency-country mapping | Instant flag rendering |
+| Local JSON mapping | Removes unnecessary external flag lookups |
+| Cached exchange rates | Reduces repeated API calls |
+| Smart fallback system | Keeps the app usable when the network fails |
+| Debounced input | Prevents excessive calculations while typing |
 
 ---
 
-# 📦 APIs Used
+## 📦 APIs Used
 
-## OpenExchangeRates
+### OpenExchangeRates
 Provides global currency exchange rates.
-
-https://openexchangerates.org/
 
 Example request:
 
+```text
 https://openexchangerates.org/api/latest.json?app_id=YOUR_APP_ID
+```
 
 Base currency: **USD**
 
----
-
-## Central Bank of Brazil – PTAX
-
+### Central Bank of Brazil – PTAX
 Official exchange rate used when BRL is involved.
 
-https://olinda.bcb.gov.br/
-
 Used when:
-
-BRL → other currency  
-other currency → BRL  
+- `BRL → other currency`
+- `other currency → BRL`
 
 Rate used:
-
-PTAX Venda (Selling Rate)
+- **PTAX Venda (Selling Rate)**
 
 ---
 
-# 🏳 Currency Flags
+## 🏳️ Currency Flags
 
-Flags are rendered using **FlagCDN**
-
-https://flagcdn.com/
+Flags are rendered using **FlagCDN**.
 
 Example:
 
+```text
 https://flagcdn.com/w80/us.png
+```
 
-Currency → Country mapping is stored locally:
+Currency-to-country mapping is stored locally in:
 
+```text
 assets/currency-to-country.json
+```
 
-This allows **instant flag loading without external API calls.**
-
----
-
-# 🌐 Internationalization
-
-Currency names are automatically translated using:
-
-Intl.DisplayNames
-
-Example:
-
-| Currency | English | Portuguese |
-|--------|--------|--------|
-USD | US Dollar | Dólar americano |
-EUR | Euro | Euro |
-JPY | Japanese Yen | Iene japonês |
-
-Displayed according to the **user's browser language.**
+This allows **instant flag loading without additional API requests**.
 
 ---
 
-# 💾 Offline Support
+## 🌐 Internationalization
 
-Exchange rates are cached using:
+Currency names are automatically translated using `Intl.DisplayNames`, and numeric formatting follows the user's browser language.
 
-localStorage
+Examples:
+- `pt-BR → BRL`
+- `en-US → USD`
+- `en-GB → GBP`
+- `fr-FR → EUR`
 
-Cache duration:
+---
+
+## 💾 Offline Support
+
+Exchange rates are cached using `localStorage`.
 
 | Data | Duration |
-|-----|------|
-OpenExchangeRates | 1 hour |
-PTAX | 24 hours |
+|---|---|
+| OpenExchangeRates | 1 hour |
+| PTAX | 24 hours |
 
 Fallback logic:
 
-API → Cache → Offline Mode
+```text
+API → Cache → Offline mode
+```
 
-If the internet connection fails:
-
-Offline: using cached data
-
----
-
-# 🔎 Automatic Currency Detection
-
-The application attempts to detect the user's currency using:
-
-1. Intl.Locale().maximize()
-2. navigator.language
-3. Timezone heuristic
-
-Examples:
-
-pt-BR → BRL  
-en-US → USD  
-en-GB → GBP  
-fr-FR → EUR  
+If live services are unavailable, the application attempts to keep working with the latest saved data.
 
 ---
 
-# 📂 Project Structure
+## 🔎 Automatic Currency Detection
 
-currency-converter
+The application attempts to infer the user's local currency using:
 
-│  
-├── README.md  
-├── index.html  
-├── style.css  
-├── scripts.js  
-
-└── assets  
-  ├── currency-to-country.json  
-  ├── flag-placeholder.svg  
-  ├── currency_converter_architecture.png  
-  └── currency_converter_demo.gif  
+1. `Intl.Locale().maximize()`
+2. `navigator.language`
+3. timezone heuristic fallback
 
 ---
 
-# ⚙️ Setup
+## 📂 Project Structure
 
-## 1️⃣ Clone the repository
-
-git clone https://github.com/YOUR-USERNAME/currency-converter
-
----
-
-## 2️⃣ Create an OpenExchangeRates account
-
-https://openexchangerates.org/signup
-
-Copy your **APP_ID**.
-
----
-
-## 3️⃣ Add the API key
-
-Open **scripts.js** and update:
-
-const OER_APP_ID = "YOUR_APP_ID";
+```text
+currency-converter/
+├── README.md
+├── .gitignore
+├── config.example.js
+├── index.html
+├── style.css
+├── scripts.js
+└── assets/
+    ├── currency-to-country.json
+    ├── flag-placeholder.svg
+    ├── currency_converter_architecture.png
+    └── currency_converter_demo.gif
+```
 
 ---
 
-## 4️⃣ Run the project
+## ⚙️ Setup
 
-Open using **VSCode Live Server** or any local server.
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/rpollaco-hit/currency-converter.git
+```
+
+### 2. Create an OpenExchangeRates account
+
+Create an account and copy your `APP_ID`.
+
+### 3. Optional: enable live exchange rates
+
+The project runs in **Demo Mode** by default.
+
+To use live rates, copy `config.example.js` to `config.js` and add your real key:
+
+```javascript
+window.APP_CONFIG = {
+  OER_APP_ID: "YOUR_APP_ID"
+};
+```
+
+`config.js` is ignored by Git, so your key stays local.
+
+You can also override the key temporarily through the URL:
+
+```text
+index.html?apikey=YOUR_APP_ID
+```
+
+If you skip this step, the app will still work in **Demo Mode** using simulated exchange rates.
+
+### 4. Run the project
+
+Open the project with **VS Code Live Server** or any static local server.
 
 Example:
 
+```text
 http://localhost:5500
+```
 
 ---
 
-# 🧩 Technologies
+## 🧩 Technologies
 
-• HTML5  
-• CSS3  
-• Vanilla JavaScript  
-• OpenExchangeRates API  
-• Brazil Central Bank PTAX API  
-• FlagCDN  
-• Intl API  
-• LocalStorage  
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- OpenExchangeRates API
+- Brazil Central Bank PTAX API
+- FlagCDN
+- Intl API
+- LocalStorage
 
 ---
 
-# 📈 Future Improvements
+## Known Limitations
+
+- Live exchange rates require a valid **OpenExchangeRates APP_ID**
+- Demo Mode uses simulated exchange rates for portfolio and testing purposes
+- Public front-end apps should not expose real production API keys
+- `config.js` should stay local and should not be committed
+- GitHub Pages deployment link is not included yet
+- PWA installation is planned but not implemented yet
+
+---
+
+## 📈 Future Improvements
 
 Possible future improvements:
 
-• Historical exchange rate charts  
-• Cryptocurrency conversion  
-• Progressive Web App (PWA)  
-• Dark mode  
-• Service Worker caching  
-• Exchange rate alerts  
+- Historical exchange-rate charts
+- Cryptocurrency conversion
+- Progressive Web App (PWA)
+- Dark mode
+- Service Worker caching
+- Exchange-rate alerts
+- Desktop packaging with Electron
+- Mobile packaging with Capacitor
 
 ---
 
-# 👨‍💻 Author
+## 👨‍💻 Author
 
-**Anderson Marcondes Santana**
+**Anderson Marcondes Santana**  
+Business Analyst • Technology Consultant • Full-Stack Learner
 
-Business Analyst | Technology Consultant | Global Mobility Professional
+- GitHub: `https://github.com/rpollaco-hit`
+- LinkedIn: `https://www.linkedin.com/in/andersonmarcondessantana/`
 
 ---
 
-# 📜 License
+## 📜 License
 
 MIT License
 
